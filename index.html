@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Spin & Earn — Crypto Rewards</title>
+
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="./styles.css" />
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Ethers.js (for wallet + tx) and Web3Modal + WalletConnect provider -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.min.js"></script>
+    <script src="https://unpkg.com/web3modal@1.9.8/dist/index.js"></script>
+    <script src="https://unpkg.com/@walletconnect/web3-provider@1.8.0/dist/umd/index.min.js"></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <div class="hero-left">
+          <h1 class="title">Spin & Earn</h1>
+          <p class="tagline">
+            Spin the wheel. Win crypto rewards. Connect your wallet & play.
+          </p>
+
+          <div class="controls">
+            <button id="connectBtn" class="btn primary">Connect Wallet</button>
+            <button
+              id="disconnectBtn"
+              class="btn outline"
+              style="display: none"
+            >
+              Disconnect
+            </button>
+          </div>
+
+          <div class="wallet-info" id="walletInfo" style="display: none">
+            <div>Address: <span id="address">—</span></div>
+            <div>Network: <span id="network">—</span></div>
+            <div>ETH Balance: <span id="balance">—</span></div>
+          </div>
+
+          <div class="game-controls">
+            <label class="bet-row">
+              Spin Fee (ETH):
+              <input
+                id="feeInput"
+                type="number"
+                min="0"
+                step="0.0001"
+                value="0.001"
+              />
+            </label>
+            <button id="spinBtn" class="btn spin" disabled>Spin Now</button>
+            <div class="small">
+              * Simulation mode: real transfer commented out. See code to enable
+              txs.
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="wheel-wrap">
+            <div id="wheel" class="wheel">
+              <!-- JS will generate segments -->
+            </div>
+            <div class="pointer"></div>
+          </div>
+
+          <div id="resultCard" class="result-card" style="display: none">
+            <div class="result-title">You won</div>
+            <div id="prizeText" class="prize-text">—</div>
+            <button id="claimBtn" class="btn primary" disabled>
+              Claim Reward
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section class="info">
+        <h2>How it works</h2>
+        <ol>
+          <li>Connect a wallet via WalletConnect / injected providers.</li>
+          <li>Set a spin fee (this could be sent on-chain in production).</li>
+          <li>Click <strong>Spin Now</strong> and watch the wheel.</li>
+          <li>
+            Claim your prize — in production this triggers a transaction or
+            contract call.
+          </li>
+        </ol>
+        <p class="disclaimer">
+          This demo includes wallet connect and simulated win/claim flows. Do
+          not send real funds until you've integrated and tested a smart
+          contract.
+        </p>
+      </section>
+
+      <footer class="footer">
+        <div>© <span id="year"></span> Spin & Earn — Demo UI</div>
+      </footer>
+    </main>
+
+    <!-- App script -->
+    <script src="./script.js"></script>
+  </body>
+</html>
